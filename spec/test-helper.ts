@@ -5,12 +5,12 @@
  * -------------------------------------------------------------------------------------------
  */
 
-import { HardCodedAuthenticationProvider } from "./HardCodedAuthenticationProvider";
+import { DummyAuthenticationProvider } from "./DummyAuthenticationProvider";
 import { Client } from "../src/index";
 
 export function getClient(): Client {
     return new Client({
-        authProvider: new HardCodedAuthenticationProvider()
+        authProvider: new DummyAuthenticationProvider()
     });
 }
 
