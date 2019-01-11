@@ -10,12 +10,7 @@
  */
 
 import { AuthenticationProvider } from "./IAuthenticationProvider";
-
-/**
- * @constant
- * A declaration of a Msal library
- */
-declare const Msal: any;
+import { UserAgentApplication } from "msal";
 
 /**
  * @class
@@ -40,7 +35,7 @@ export class MSALAuthenticationProvider implements AuthenticationProvider {
      * @private
      * A member holding an instance of UserAgentApplication returned from MSAL
      */
-    private userAgentApplication: any;
+    private userAgentApplication: UserAgentApplication;
 
     /**
      * @constructor
@@ -57,7 +52,7 @@ export class MSALAuthenticationProvider implements AuthenticationProvider {
         let self = this;
         self.clientId = clientId;
         self.scopes = scopes;
-        self.userAgentApplication = new Msal.UserAgentApplication(self.clientId, undefined, callback, options);
+        self.userAgentApplication = new UserAgentApplication(self.clientId, undefined, callback, options);
     }
 
     /**

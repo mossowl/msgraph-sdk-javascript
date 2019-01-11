@@ -8,4 +8,4 @@
  /**
   * Adds exports in index.js to the MicrosoftGraph property in window object
   */
-window.MicrosoftGraph = require("./lib/src/index.js");
+window.MicrosoftGraph = require("./lib/src/browser/index.js");
