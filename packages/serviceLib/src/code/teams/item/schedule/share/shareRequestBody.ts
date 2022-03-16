@@ -1,23 +1,31 @@
-import {Parsable, ParseNode, SerializationWriter} from '@microsoft/kiota-abstractions';
+import {AdditionalDataHolder, Parsable, ParseNode, SerializationWriter} from '@microsoft/kiota-abstractions';
 
-export class ShareRequestBody implements Parsable {
+/** Provides operations to call the share method.  */
+export class ShareRequestBody implements AdditionalDataHolder, Parsable {
     /** Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.  */
     private _additionalData: Map<string, unknown>;
     private _endDateTime?: Date | undefined;
     private _notifyTeam?: boolean | undefined;
     private _startDateTime?: Date | undefined;
     /**
-     * Instantiates a new shareRequestBody and sets the default values.
-     */
-    public constructor() {
-        this._additionalData = new Map<string, unknown>();
-    };
-    /**
      * Gets the additionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      * @returns a Map<string, unknown>
      */
     public get additionalData() {
         return this._additionalData;
+    };
+    /**
+     * Sets the additionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param value Value to set for the AdditionalData property.
+     */
+    public set additionalData(value: Map<string, unknown>) {
+        this._additionalData = value;
+    };
+    /**
+     * Instantiates a new shareRequestBody and sets the default values.
+     */
+    public constructor() {
+        this._additionalData = new Map<string, unknown>();
     };
     /**
      * Gets the endDateTime property value. 
@@ -27,18 +35,11 @@ export class ShareRequestBody implements Parsable {
         return this._endDateTime;
     };
     /**
-     * Gets the notifyTeam property value. 
-     * @returns a boolean
+     * Sets the endDateTime property value. 
+     * @param value Value to set for the endDateTime property.
      */
-    public get notifyTeam() {
-        return this._notifyTeam;
-    };
-    /**
-     * Gets the startDateTime property value. 
-     * @returns a Date
-     */
-    public get startDateTime() {
-        return this._startDateTime;
+    public set endDateTime(value: Date | undefined) {
+        this._endDateTime = value;
     };
     /**
      * The deserialization information for the current model
@@ -52,6 +53,20 @@ export class ShareRequestBody implements Parsable {
         ]);
     };
     /**
+     * Gets the notifyTeam property value. 
+     * @returns a boolean
+     */
+    public get notifyTeam() {
+        return this._notifyTeam;
+    };
+    /**
+     * Sets the notifyTeam property value. 
+     * @param value Value to set for the notifyTeam property.
+     */
+    public set notifyTeam(value: boolean | undefined) {
+        this._notifyTeam = value;
+    };
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -63,25 +78,11 @@ export class ShareRequestBody implements Parsable {
         writer.writeAdditionalData(this.additionalData);
     };
     /**
-     * Sets the additionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     * @param value Value to set for the AdditionalData property.
+     * Gets the startDateTime property value. 
+     * @returns a Date
      */
-    public set additionalData(value: Map<string, unknown>) {
-        this._additionalData = value;
-    };
-    /**
-     * Sets the endDateTime property value. 
-     * @param value Value to set for the endDateTime property.
-     */
-    public set endDateTime(value: Date | undefined) {
-        this._endDateTime = value;
-    };
-    /**
-     * Sets the notifyTeam property value. 
-     * @param value Value to set for the notifyTeam property.
-     */
-    public set notifyTeam(value: boolean | undefined) {
-        this._notifyTeam = value;
+    public get startDateTime() {
+        return this._startDateTime;
     };
     /**
      * Sets the startDateTime property value. 
